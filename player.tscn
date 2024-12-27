@@ -1,0 +1,42 @@
+[gd_scene load_steps=8 format=3 uid="uid://dcub5xu3b4veq"]
+
+[ext_resource type="Script" path="res://player.gd" id="1_uvd18"]
+[ext_resource type="PackedScene" uid="uid://dgr12xrkcb472" path="res://dev_hud.tscn" id="2_54foi"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_omsrv"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_vopu3"]
+albedo_color = Color(1, 0, 1, 1)
+
+[sub_resource type="Environment" id="Environment_2yg6m"]
+
+[sub_resource type="CameraAttributesPractical" id="CameraAttributesPractical_t6on8"]
+
+[sub_resource type="Compositor" id="Compositor_ob65g"]
+
+[node name="Player" type="CharacterBody3D"]
+script = ExtResource("1_uvd18")
+SPEED = null
+JUMP_VELOCITY = null
+sensitivity = null
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource("BoxShape3D_omsrv")
+
+[node name="CSGBox3D" type="CSGBox3D" parent="."]
+material_override = SubResource("StandardMaterial3D_vopu3")
+
+[node name="CameraBoneYaw" type="Node3D" parent="."]
+visible = false
+
+[node name="CameraBonePitch" type="Node3D" parent="CameraBoneYaw"]
+
+[node name="Camera3D" type="Camera3D" parent="CameraBoneYaw/CameraBonePitch"]
+transform = Transform3D(1, 0, 0, 0, 0.766044, 0.642788, 0, -0.642788, 0.766044, 0, 1.68679, 1.46437)
+environment = SubResource("Environment_2yg6m")
+attributes = SubResource("CameraAttributesPractical_t6on8")
+compositor = SubResource("Compositor_ob65g")
+
+[node name="dev hud" parent="." instance=ExtResource("2_54foi")]
+
+[node name="ResourcePreloader" type="ResourcePreloader" parent="."]

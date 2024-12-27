@@ -1,0 +1,61 @@
+[gd_scene load_steps=10 format=3 uid="uid://cfiyk4vkos7aq"]
+
+[ext_resource type="PackedScene" uid="uid://dcub5xu3b4veq" path="res://player.tscn" id="1_uhid6"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_rlbtt"]
+size = Vector3(1, 0.0957031, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_um0mw"]
+albedo_color = Color(0.156863, 0.780392, 0.231373, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_7jchg"]
+
+[sub_resource type="PanoramaSkyMaterial" id="PanoramaSkyMaterial_8smbo"]
+
+[sub_resource type="Sky" id="Sky_v6t4v"]
+sky_material = SubResource("PanoramaSkyMaterial_8smbo")
+
+[sub_resource type="Environment" id="Environment_q0lcf"]
+sky = SubResource("Sky_v6t4v")
+ambient_light_source = 3
+ambient_light_color = Color(0.854902, 0.701961, 0.796078, 1)
+
+[sub_resource type="CameraAttributesPractical" id="CameraAttributesPractical_o7t07"]
+
+[sub_resource type="Compositor" id="Compositor_uuooj"]
+
+[node name="Platform" type="Node3D"]
+
+[node name="RigidBody3D" type="StaticBody3D" parent="."]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="RigidBody3D"]
+transform = Transform3D(100, 0, 0, 0, 1, 0, 0, 0, 100, 0, -0.452148, 0)
+shape = SubResource("BoxShape3D_rlbtt")
+
+[node name="CSGBox3D" type="CSGBox3D" parent="RigidBody3D/CollisionShape3D"]
+transform = Transform3D(100.172, 0, 0, 0, 1, 0, 0, 0, 68.6242, 0, -0.00891113, 0)
+material_override = SubResource("StandardMaterial3D_um0mw")
+size = Vector3(1, 0.0812988, 1)
+
+[node name="RigidBody3D2" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.74691, 0.514575, 0.871164)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="RigidBody3D2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.452148, 0)
+shape = SubResource("BoxShape3D_rlbtt")
+
+[node name="CSGBox3D" type="CSGBox3D" parent="RigidBody3D2/CollisionShape3D"]
+transform = Transform3D(-1, -8.74228e-08, 0, 8.74228e-08, -1, 0, 0, 0, 1, 0, -0.00891113, 0)
+material_override = SubResource("StandardMaterial3D_7jchg")
+
+[node name="Player" parent="." instance=ExtResource("1_uhid6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_q0lcf")
+camera_attributes = SubResource("CameraAttributesPractical_o7t07")
+compositor = SubResource("Compositor_uuooj")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.941138, 0.10535, -0.321185, 0.0144614, 0.936773, 0.349639, 0.337712, -0.333703, 0.88011, -18.1872, 8.73489, 7.8039)
+sky_mode = 1
