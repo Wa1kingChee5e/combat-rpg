@@ -1,0 +1,56 @@
+[gd_scene load_steps=8 format=3 uid="uid://bqhx5pe35psj5"]
+
+[ext_resource type="PackedScene" uid="uid://c1oj070rx6ygi" path="res://character.tscn" id="1_aees8"]
+[ext_resource type="PackedScene" uid="uid://baddwpe2ch0yi" path="res://Camera.tscn" id="2_rnkuw"]
+[ext_resource type="Texture2D" uid="uid://yokxps01m8rl" path="res://icon.svg" id="3_16g40"]
+[ext_resource type="PackedScene" uid="uid://cgnfn3j1ad7hv" path="res://character_controller.tscn" id="3_rnkuw"]
+[ext_resource type="PackedScene" uid="uid://dmbpk6ucoimsq" path="res://turn_gui.tscn" id="4_gx6sy"]
+
+[sub_resource type="NavigationMesh" id="NavigationMesh_x1kum"]
+vertices = PackedVector3Array(-4.5, 0.950168, -4.5, -4.5, 0.950168, 4.5, 4.5, 0.950168, 4.5, 4.5, 0.950168, -4.5)
+polygons = [PackedInt32Array(3, 2, 0), PackedInt32Array(0, 2, 1)]
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_6eo5e"]
+size = Vector2(10, 10)
+
+[node name="Stage" type="Node3D"]
+
+[node name="TurnGUI" parent="." instance=ExtResource("4_gx6sy")]
+
+[node name="Characters" type="Node" parent="."]
+
+[node name="Jane Doe" parent="Characters" instance=ExtResource("1_aees8")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.77522, 2, 0)
+picture = ExtResource("3_16g40")
+
+[node name="John Doe" parent="Characters" instance=ExtResource("1_aees8")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.07637, 1.6692, 0)
+picture = ExtResource("3_16g40")
+
+[node name="CSGBox3D" type="CSGBox3D" parent="."]
+use_collision = true
+size = Vector3(10, 1, 10)
+
+[node name="NavigationRegion3D" type="NavigationRegion3D" parent="."]
+navigation_mesh = SubResource("NavigationMesh_x1kum")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="NavigationRegion3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.450168, 0)
+visible = false
+mesh = SubResource("PlaneMesh_6eo5e")
+skeleton = NodePath("../../CSGBox3D")
+
+[node name="Camera" parent="." instance=ExtResource("2_rnkuw")]
+transform = Transform3D(1, 0, 0, 0, 0.642788, 0.766044, 0, -0.766044, 0.642788, 0, 10.9508, 6)
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.838537, 0.544844, 0, -0.544844, 0.838537, -6.88956, -17.0034, -6.56283)
+light_color = Color(1, 1, 0.584314, 1)
+shadow_enabled = true
+directional_shadow_mode = 1
+sky_mode = 1
+
+[node name="CharacterController" parent="." node_paths=PackedStringArray("gui", "camera", "character_node") instance=ExtResource("3_rnkuw")]
+gui = NodePath("../TurnGUI")
+camera = NodePath("../Camera")
+character_node = NodePath("../Characters")

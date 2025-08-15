@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3 uid="uid://cgnfn3j1ad7hv"]
+
+[ext_resource type="Script" uid="uid://cru3d4ti15fpn" path="res://character_controller.gd" id="1_e4srk"]
+
+[node name="CharacterController" type="Node3D"]
+script = ExtResource("1_e4srk")

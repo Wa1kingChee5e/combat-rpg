@@ -1,6 +1,0 @@
-[gd_scene load_steps=2 format=3 uid="uid://dkgxip0uewuo0"]
-
-[ext_resource type="Script" path="res://spider.gd" id="1_haspv"]
-
-[node name="spider" type="Skeleton3D"]
-script = ExtResource("1_haspv")

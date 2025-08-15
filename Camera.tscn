@@ -1,0 +1,11 @@
+[gd_scene load_steps=2 format=3 uid="uid://baddwpe2ch0yi"]
+
+[ext_resource type="Script" uid="uid://dal8a7trcdss7" path="res://camera.gd" id="1_e6e23"]
+
+[node name="Camera" type="Camera3D"]
+transform = Transform3D(1, 0, 0, 0, 0.642788, 0.766044, 0, -0.766044, 0.642788, 0, 0, 0)
+script = ExtResource("1_e6e23")
+
+[node name="RayCast3D" type="RayCast3D" parent="."]
+target_position = Vector3(0, 0, -1)
+hit_from_inside = true
